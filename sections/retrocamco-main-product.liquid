@@ -534,7 +534,6 @@
 (function () {
   'use strict';
 
-  /* ── Colorway hex map for swatch ring color ── */
   var COLOR_MAP = {
     'Black':        '#1A1A1A',
     'Blue':         '#1B4FD8',
@@ -547,74 +546,106 @@
     'Transparent':  '#D0EAF0'
   };
 
+  /* Build variant→image map from Shopify product JSON endpoint */
+  var PRODUCT_HANDLE = {{ rc_product.handle | json }};
+  var variantImageMap = {};
+
+  function buildImageMap(productData) {
+    /* Map each image id → src */
+    var imgById = {};
+    (productData.images || []).forEach(function (img) {
+      imgById[img.id] = img.src;
+    });
+    /* Map variant id → image src via variant.featured_image */
+    (productData.variants || []).forEach(function (v) {
+      if (v.featured_image && v.featured_image.src) {
+        variantImageMap[String(v.id)] = v.featured_image.src;
+      } else if (v.featured_image && v.featured_image.id) {
+        variantImageMap[String(v.id)] = imgById[v.featured_image.id] || productData.featured_image;
+      }
+    });
+    /* Fallback: if no variant images found, try assigning by position order */
+    var hasAny = Object.keys(variantImageMap).length > 0;
+    if (!hasAny) {
+      var images = productData.images || [];
+      (productData.variants || []).forEach(function (v, i) {
+        if (images[i]) variantImageMap[String(v.id)] = images[i].src;
+      });
+    }
+  }
+
+  function getSizedImageUrl(src, size) {
+    if (!src) return src;
+    return src.replace(/(\.[^.]+)$/, '_' + size + '$1');
+  }
+
   function init() {
-    var swatches       = document.querySelectorAll('.rc-swatch');
-    var variantInput   = document.getElementById('rc-variant-id');
-    var mainImg        = document.getElementById('rc-main-product-img');
-    var activeColorEl  = document.getElementById('rc-active-color-name');
-    var priceDisplay   = document.getElementById('rc-price-display');
-    var stickyPrice    = document.getElementById('rc-sticky-price');
-    var atcBtn         = document.getElementById('rc-atc-btn');
+    var swatches      = document.querySelectorAll('.rc-swatch');
+    var variantInput  = document.getElementById('rc-variant-id');
+    var mainImg       = document.getElementById('rc-main-product-img');
+    var activeColorEl = document.getElementById('rc-active-color-name');
+    var priceDisplay  = document.getElementById('rc-price-display');
+    var stickyPrice   = document.getElementById('rc-sticky-price');
 
     if (!swatches.length) return;
 
-    /* Set swatch ring color from COLOR_MAP */
+    /* Set swatch ring color */
     swatches.forEach(function (sw) {
-      var title = sw.dataset.colorTitle || '';
-      var hex   = COLOR_MAP[title];
-      if (hex) {
-        sw.style.setProperty('color', hex);
-      }
+      var hex = COLOR_MAP[sw.dataset.colorTitle || ''];
+      if (hex) sw.style.setProperty('color', hex);
     });
 
-    /* Swatch click */
-    swatches.forEach(function (sw) {
-      sw.addEventListener('click', function () {
-        var variantId  = sw.dataset.variantId;
-        var colorTitle = sw.dataset.colorTitle;
-        var imageSrc   = sw.dataset.imageSrc;
-        var price      = sw.dataset.price;
+    function selectVariant(sw) {
+      var variantId  = sw.dataset.variantId;
+      var colorTitle = sw.dataset.colorTitle;
+      var price      = sw.dataset.price;
 
-        /* Update hidden input */
-        if (variantInput) variantInput.value = variantId;
+      /* Update hidden form input */
+      if (variantInput) variantInput.value = variantId;
 
-        /* Update main image */
-        if (mainImg && imageSrc) {
+      /* Swap image using product JSON map */
+      if (mainImg) {
+        var rawSrc = variantImageMap[variantId];
+        if (rawSrc) {
+          var sized = getSizedImageUrl(rawSrc, '900x900');
           mainImg.style.opacity = '0';
-          mainImg.src = imageSrc;
-          mainImg.onload = function () {
+          mainImg.src = sized;
+          mainImg.onload = function () { mainImg.style.opacity = '1'; };
+          mainImg.onerror = function () {
+            mainImg.src = rawSrc;
             mainImg.style.opacity = '1';
           };
         }
+      }
 
-        /* Update active color name */
-        if (activeColorEl) activeColorEl.textContent = colorTitle;
+      /* Update labels */
+      if (activeColorEl) activeColorEl.textContent = colorTitle;
+      if (priceDisplay && price) priceDisplay.textContent = price;
+      if (stickyPrice  && price) stickyPrice.textContent  = price;
 
-        /* Update price */
-        if (priceDisplay && price) priceDisplay.textContent = price;
-        if (stickyPrice  && price) stickyPrice.textContent  = price;
-
-        /* Update active swatch */
-        swatches.forEach(function (s) {
-          s.classList.remove('rc-swatch--active');
-          s.setAttribute('aria-pressed', 'false');
-        });
-        sw.classList.add('rc-swatch--active');
-        sw.setAttribute('aria-pressed', 'true');
-
-        /* Update URL without reload */
-        var url = new URL(window.location.href);
-        url.searchParams.set('variant', variantId);
-        window.history.replaceState({}, '', url.toString());
+      /* Update active swatch */
+      swatches.forEach(function (s) {
+        s.classList.remove('rc-swatch--active');
+        s.setAttribute('aria-pressed', 'false');
       });
+      sw.classList.add('rc-swatch--active');
+      sw.setAttribute('aria-pressed', 'true');
+
+      /* Update URL */
+      var url = new URL(window.location.href);
+      url.searchParams.set('variant', variantId);
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    swatches.forEach(function (sw) {
+      sw.addEventListener('click', function () { selectVariant(sw); });
     });
 
-    /* ── Sticky ATC: show when inline ATC scrolls out of view ── */
+    /* Sticky ATC visibility */
     var inlineAtcBtn = document.getElementById('rc-atc-btn');
     var stickyAtc    = document.getElementById('rc-sticky-atc');
-
     if (inlineAtcBtn && stickyAtc && window.IntersectionObserver) {
-      var observer = new IntersectionObserver(function (entries) {
+      new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             stickyAtc.classList.remove('rc-sticky-visible');
@@ -624,12 +655,10 @@
             stickyAtc.setAttribute('aria-hidden', 'false');
           }
         });
-      }, { threshold: 0 });
-
-      observer.observe(inlineAtcBtn);
+      }, { threshold: 0 }).observe(inlineAtcBtn);
     }
 
-    /* One FAQ open at a time on desktop */
+    /* FAQ: one open at a time on desktop */
     var faqItems = document.querySelectorAll('.rc-faq-item');
     faqItems.forEach(function (item) {
       item.addEventListener('toggle', function () {
@@ -642,11 +671,25 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  /* Fetch product JSON then init */
+  fetch('/products/' + PRODUCT_HANDLE + '.js')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      buildImageMap(data);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })
+    .catch(function () {
+      /* Fallback: init without image map */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    });
 })();
 </script>
 
