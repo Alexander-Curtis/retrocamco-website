@@ -78,6 +78,146 @@ a {
   border: 0;
 }
 
+/* ── RC Header: Transparent overlay on homepage ── */
+
+/* Make the header wrapper transparent over the hero */
+.section-header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent !important;
+}
+
+/* Remove Dawn's default background/border from header */
+.header-wrapper {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+.header {
+  background: transparent !important;
+}
+
+/* Logo text / wordmark color — white over hero */
+.header__heading-link,
+.header__heading-link span,
+.header__heading-link .h2 {
+  color: var(--color-logo, #FFFFFF) !important;
+  fill: var(--color-logo, #FFFFFF) !important;
+}
+
+/* Nav links — semi-transparent pill buttons */
+.header__menu-item,
+.header__active-menu-item,
+.list-menu__item--link {
+  font-family: var(--font-display) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 100px !important;
+  padding: 8px 20px !important;
+  transition: background 200ms ease, border-color 200ms ease !important;
+}
+
+.header__menu-item:hover,
+.list-menu__item--link:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Cart icon — white */
+.header__icon,
+.header__icon svg,
+.header__icon path {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Cart count bubble */
+.cart-count-bubble {
+  background: var(--color-accent-1) !important;
+  color: #FFFFFF !important;
+}
+
+/* Hide search icon in header */
+.header__icon--search {
+  display: none !important;
+}
+
+/* Hide account icon in header */
+.header__icon--account {
+  display: none !important;
+}
+
+/* ── After scroll: solid header ── */
+.scrolled-past-header .header-wrapper,
+.shopify-section-header-sticky .header-wrapper {
+  background: var(--color-background-1) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+.scrolled-past-header .header__menu-item,
+.shopify-section-header-sticky .header__menu-item,
+.scrolled-past-header .list-menu__item--link,
+.shopify-section-header-sticky .list-menu__item--link {
+  color: var(--color-foreground) !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.scrolled-past-header .header__heading-link span,
+.shopify-section-header-sticky .header__heading-link span,
+.scrolled-past-header .header__heading-link .h2,
+.shopify-section-header-sticky .header__heading-link .h2 {
+  color: var(--color-foreground) !important;
+}
+
+.scrolled-past-header .header__icon,
+.shopify-section-header-sticky .header__icon {
+  color: var(--color-foreground) !important;
+  fill: var(--color-foreground) !important;
+}
+
+/* ── Announcement bar ── */
+.announcement-bar-section {
+  background: var(--color-background-2) !important;
+}
+
+.utility-bar {
+  background: var(--color-background-2) !important;
+  border-bottom: none !important;
+}
+
+.announcement-bar__message {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-transform: lowercase !important;
+}
+
+/* ── Colorway panel z-index: scrolls under header ── */
+#rc-colorway-panel {
+  z-index: 50 !important;
+}
+
+/* ── Section borders matching reference ── */
+.rc-section {
+  border-top: 1px solid var(--color-border);
+}
+
+.rc-section:first-of-type {
+  border-top: none;
+}
+
 /* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
   .rc-scroll-track {

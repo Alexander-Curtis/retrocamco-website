@@ -8,7 +8,7 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "enter code \"Retro77\" at checkout for 30% off",
             "text_alignment": "center",
             "color_scheme": "scheme-1",
             "link": ""
@@ -23,7 +23,7 @@
       "type": "header",
       "settings": {
         "color_scheme": "scheme-1",
-        "logo_position": "middle-left",
+        "logo_position": "middle-center",
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",
