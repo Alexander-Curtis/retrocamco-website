@@ -1,0 +1,204 @@
+<section class="rc-value-props rc-section" id="rc-value-props-{{ section.id }}">
+  <h2 class="rc-value-props__heading">{{ 'sections.value_props.heading' | t | default: 'tiny camera. huge personality.' }}</h2>
+
+  <div class="rc-vp-box">
+    <!-- Top Row: 3 text chips -->
+    <div class="rc-vp-chips">
+      <div class="rc-vp-chip">
+        <span>{{ 'sections.value_props.chip_1' | t | default: 'Always With You' }}</span>
+      </div>
+      <div class="rc-vp-chip">
+        <span>{{ 'sections.value_props.chip_2' | t | default: 'Pick Your Colorway' }}</span>
+      </div>
+      <div class="rc-vp-chip">
+        <span>{{ 'sections.value_props.chip_3' | t | default: 'Under $30' }}</span>
+      </div>
+    </div>
+
+    <div class="rc-vp-divider" aria-hidden="true"></div>
+
+    <!-- Bottom Row: 3 icon + label columns -->
+    <div class="rc-vp-features">
+      <div class="rc-vp-feature">
+        <div class="rc-vp-feature__icon" aria-hidden="true">
+          <!-- Camera SVG -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <rect x="4" y="11" width="32" height="22" rx="3" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="20" cy="22" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="20" cy="22" r="2.5" fill="currentColor"/>
+            <path d="M14 11V9a2 2 0 012-2h8a2 2 0 012 2v2" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="32" cy="16" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="rc-vp-feature__label">{{ 'sections.value_props.feature_1' | t | default: '1080P Photo &amp; Video' }}</span>
+      </div>
+
+      <div class="rc-vp-feature">
+        <div class="rc-vp-feature__icon" aria-hidden="true">
+          <!-- Keychain SVG -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="14" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="20" cy="14" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M20 21v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 32h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 25v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="rc-vp-feature__label">{{ 'sections.value_props.feature_2' | t | default: 'Keychain + Necklace' }}</span>
+      </div>
+
+      <div class="rc-vp-feature">
+        <div class="rc-vp-feature__icon" aria-hidden="true">
+          <!-- Color circles SVG -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="13" cy="15" r="6" fill="#D92B2B"/>
+            <circle cx="27" cy="15" r="6" fill="#1B4FD8"/>
+            <circle cx="20" cy="27" r="6" fill="#4CAF50"/>
+            <circle cx="13" cy="15" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="27" cy="15" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="20" cy="27" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <span class="rc-vp-feature__label">{{ 'sections.value_props.feature_3' | t | default: '9 Colorways' }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rc-value-props {
+  background-color: var(--color-background-1);
+  position: relative;
+  z-index: 1;
+}
+
+.rc-value-props__heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  color: var(--color-foreground);
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+/* ── Bordered Box ── */
+.rc-vp-box {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ── Chips Row ── */
+.rc-vp-chips {
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 768px) {
+  .rc-vp-chips {
+    flex-direction: row;
+  }
+}
+
+.rc-vp-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media screen and (min-width: 768px) {
+  .rc-vp-chip {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .rc-vp-chip:last-child {
+    border-right: none;
+  }
+}
+
+.rc-vp-chip span {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+}
+
+/* ── Divider ── */
+.rc-vp-divider {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* ── Features Row ── */
+.rc-vp-features {
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 768px) {
+  .rc-vp-features {
+    flex-direction: row;
+  }
+}
+
+.rc-vp-feature {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media screen and (min-width: 768px) {
+  .rc-vp-feature {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .rc-vp-feature:last-child {
+    border-right: none;
+  }
+}
+
+.rc-vp-feature__icon {
+  color: var(--color-foreground);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rc-vp-feature__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  line-height: 1.4;
+}
+</style>
+
+{% schema %}
+{
+  "name": "RC Value Props",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "RC Value Props"
+    }
+  ]
+}
+{% endschema %}

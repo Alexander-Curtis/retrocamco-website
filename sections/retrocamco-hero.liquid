@@ -1,0 +1,108 @@
+<style>
+  :root {
+    --margin-main: -100vh;
+    --color-logo: #FFFFFF;
+  }
+
+  @media screen and (min-width: 990px) {
+    :root {
+      --margin-main-right: 33.333333%;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    :root {
+      --margin-main: -80vh;
+    }
+  }
+</style>
+
+<section class="rc-hero" id="rc-hero-{{ section.id }}" aria-label="{{ 'sections.hero.label' | t | default: 'Hero image' }}">
+  <div class="rc-hero__media">
+    {%- if section.settings.image != blank -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 1920 }}"
+        srcset="
+          {{ section.settings.image | image_url: width: 480 }} 480w,
+          {{ section.settings.image | image_url: width: 768 }} 768w,
+          {{ section.settings.image | image_url: width: 1200 }} 1200w,
+          {{ section.settings.image | image_url: width: 1600 }} 1600w,
+          {{ section.settings.image | image_url: width: 1920 }} 1920w
+        "
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | escape | default: 'Retrocamco mini thumb camera' }}"
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchpriority="high"
+        class="rc-hero__img"
+      >
+    {%- else -%}
+      <div class="rc-hero__placeholder" aria-hidden="true">
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'rc-hero__placeholder-svg' }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .rc-hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    background-color: var(--color-background-2);
+  }
+
+  @media screen and (min-width: 990px) {
+    .rc-hero {
+      height: 100vh;
+    }
+  }
+
+  .rc-hero__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rc-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .rc-hero__placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background-2);
+  }
+
+  .rc-hero__placeholder-svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "RC Hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "RC Hero"
+    }
+  ]
+}
+{% endschema %}

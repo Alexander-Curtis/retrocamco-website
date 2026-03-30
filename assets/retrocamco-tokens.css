@@ -1,0 +1,73 @@
+/* ============================================
+   Retrocamco Design Tokens
+   Load order: 1st — before all other RC styles
+   ============================================ */
+
+:root {
+  /* ── Brand Colors ── */
+  --color-background-1:     #F5F0E8;   /* warm cream — main background */
+  --color-background-2:     #0F1A2E;   /* deep navy */
+  --color-foreground:       #3A3530;   /* warm dark gray — body text */
+  --color-foreground-muted: #7A726B;   /* muted warm gray */
+  --color-accent-1:         #D92B2B;   /* red — primary CTA */
+  --color-accent-2:         #1A9BAF;   /* teal */
+  --color-accent-3:         #E8732A;   /* orange */
+  --color-accent-4:         #F2C12E;   /* yellow */
+  --color-border:           rgba(0, 0, 0, 0.08);
+  --color-logo:             #FFFFFF;   /* toggled by scroll JS */
+  --color-surface:          #FFFFFF;
+
+  /* ── Colorway Hex Values ── */
+  --cw-black-hex:       #1A1A1A;
+  --cw-black-fg:        #FFFFFF;
+  --cw-blue-hex:        #1B4FD8;
+  --cw-blue-fg:         #FFFFFF;
+  --cw-green-hex:       #4CAF50;
+  --cw-green-fg:        #FFFFFF;
+  --cw-white-hex:       #F5F0E8;
+  --cw-white-fg:        #0F1A2E;
+  --cw-yellow-hex:      #F2C12E;
+  --cw-yellow-fg:       #0F1A2E;
+  --cw-red-hex:         #D92B2B;
+  --cw-red-fg:          #FFFFFF;
+  --cw-bluegreen-hex:   #1A9BAF;
+  --cw-bluegreen-fg:    #FFFFFF;
+  --cw-gray-hex:        #8A8A8A;
+  --cw-gray-fg:         #FFFFFF;
+  --cw-transparent-hex: #D0EAF0;
+  --cw-transparent-fg:  #0F1A2E;
+
+  /* ── Typography ── */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  /* ── Type Scale ── */
+  --text-hero:   clamp(72px, 12vw, 140px);
+  --text-h1:     clamp(48px, 7vw, 88px);
+  --text-h2:     clamp(36px, 5vw, 64px);
+  --text-h3:     clamp(24px, 3.5vw, 40px);
+  --text-h4:     clamp(16px, 2vw, 22px);
+  --text-body:   16px;
+  --text-small:  13px;
+
+  /* ── Spacing ── */
+  --gutter:          32px;
+  --gutter-mobile:   20px;
+  --section-gap:     clamp(40px, 6vw, 80px);
+
+  /* ── Layout ── */
+  --rc-panel-width:    33.333333%;
+  --rc-header-height:  110px;
+  --rc-scroll-speed:   0.5;
+
+  /* ── Overlap pattern (overridden by hero section style tag) ── */
+  --margin-main:       0;
+  --margin-main-right: 0;
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --rc-header-height: 70px;
+  }
+}

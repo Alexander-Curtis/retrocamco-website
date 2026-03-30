@@ -1,0 +1,664 @@
+{%- assign rc_product = product -%}
+{%- assign selected_variant = rc_product.selected_or_first_available_variant -%}
+
+<section class="rc-product" id="rc-product-{{ section.id }}" data-product-handle="{{ rc_product.handle }}">
+  <div class="rc-product__layout">
+
+    <!-- ── Left: Image ── -->
+    <div class="rc-product__media">
+      <div class="rc-product__main-image-wrap" id="rc-main-image-wrap">
+        {%- if selected_variant.image or rc_product.featured_image -%}
+          {%- assign display_image = selected_variant.image | default: rc_product.featured_image -%}
+          <img
+            src="{{ display_image | image_url: width: 900 }}"
+            srcset="
+              {{ display_image | image_url: width: 480 }} 480w,
+              {{ display_image | image_url: width: 900 }} 900w,
+              {{ display_image | image_url: width: 1200 }} 1200w
+            "
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            alt="{{ display_image.alt | escape | default: rc_product.title | escape }}"
+            width="900"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+            class="rc-product__main-img"
+            id="rc-main-product-img"
+          >
+        {%- else -%}
+          <div class="rc-product__image-placeholder">
+            {{ 'product-1' | placeholder_svg_tag: 'rc-product__placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- ── Right: Product Info ── -->
+    <div class="rc-product__info">
+      <h1 class="rc-product__title">{{ rc_product.title }}</h1>
+      <p class="rc-product__subtitle">{{ 'sections.product.subtitle' | t | default: 'Retrocamco Mini Thumb Camera' }}</p>
+
+      <div class="rc-product__price">
+        <span class="rc-product__price-value" id="rc-price-display">
+          {{ selected_variant.price | money }}
+        </span>
+      </div>
+
+      <!-- Color swatch selector -->
+      <div class="rc-product__swatches-section">
+        <p class="rc-product__color-label">
+          {{ 'sections.product.color_label' | t | default: 'Color:' }}
+          <span class="rc-product__active-color-name" id="rc-active-color-name">{{ selected_variant.title }}</span>
+        </p>
+
+        <div class="rc-product__swatches" role="radiogroup" aria-label="{{ 'sections.product.color_label' | t | default: 'Color' }}">
+          {%- for variant in rc_product.variants -%}
+            {%- assign swatch_active = false -%}
+            {%- if variant.id == selected_variant.id -%}
+              {%- assign swatch_active = true -%}
+            {%- endif -%}
+            <button
+              type="button"
+              class="rc-swatch{% if swatch_active %} rc-swatch--active{% endif %}"
+              data-variant-id="{{ variant.id }}"
+              data-color-title="{{ variant.title | escape }}"
+              data-image-src="{%- if variant.image -%}{{ variant.image | image_url: width: 900 }}{%- elsif rc_product.featured_image -%}{{ rc_product.featured_image | image_url: width: 900 }}{%- endif -%}"
+              data-price="{{ variant.price | money }}"
+              aria-label="{{ variant.title | escape }} colorway"
+              aria-pressed="{{ swatch_active | json }}"
+              style="background-color: {% case variant.title %}{% when 'Black' %}#1A1A1A{% when 'Blue' %}#1B4FD8{% when 'Green' %}#4CAF50{% when 'White' %}#F5F0E8{% when 'Yellow' %}#F2C12E{% when 'Red' %}#D92B2B{% when 'Blue / Green' %}#1A9BAF{% when 'Gray' %}#8A8A8A{% when 'Transparent' %}#D0EAF0{% else %}#CCCCCC{% endcase %};"
+            ></button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- Add to Cart -->
+      <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" class="rc-product__form" id="rc-product-form">
+        <input type="hidden" name="id" id="rc-variant-id" value="{{ selected_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+
+        <button
+          type="submit"
+          name="add"
+          class="rc-product__atc-btn"
+          id="rc-atc-btn"
+          {%- unless selected_variant.available -%} disabled aria-disabled="true"{%- endunless -%}
+        >
+          {%- if selected_variant.available -%}
+            {{ 'sections.product.add_to_cart' | t | default: 'Add to Cart — $29' }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t | default: 'Sold Out' }}
+          {%- endif -%}
+        </button>
+      </form>
+
+      <!-- Feature bullets -->
+      <ul class="rc-product__features">
+        <li>{{ 'sections.product.feature_1' | t | default: '1080P photo &amp; video' }}</li>
+        <li>{{ 'sections.product.feature_2' | t | default: 'Keychain + necklace chain included' }}</li>
+        <li>{{ 'sections.product.feature_3' | t | default: 'MicroSD card compatible' }}</li>
+        <li>{{ 'sections.product.feature_4' | t | default: 'Rechargeable via USB-C' }}</li>
+        <li>{{ 'sections.product.feature_5' | t | default: 'Tiny enough to forget you&rsquo;re wearing it' }}</li>
+      </ul>
+
+      <!-- Trust signals -->
+      <div class="rc-product__trust">
+        <span class="rc-trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L10 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H6L8 1Z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+          {{ 'sections.product.trust_secure' | t | default: 'Secure Checkout' }}
+        </span>
+        <span class="rc-trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1" y="5" width="14" height="9" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 5V4a3 3 0 016 0v1" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+          {{ 'sections.product.trust_shipping' | t | default: 'Ships in 2&ndash;3 days' }}
+        </span>
+        <span class="rc-trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8a6 6 0 1012 0A6 6 0 002 8z" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+          {{ 'sections.product.trust_returns' | t | default: '30-day returns' }}
+        </span>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="rc-product__faq">
+        <details class="rc-faq-item">
+          <summary class="rc-faq-item__question">{{ 'sections.product.faq_1_q' | t | default: 'Does it actually take real photos and video?' }}</summary>
+          <div class="rc-faq-item__answer">
+            <p>{{ 'sections.product.faq_1_a' | t | default: 'Yes. The Retrocamco mini camera shoots 1080P photo and video. It is not a toy — it is a fully functional digital camera in a tiny form factor. Files save to a MicroSD card (not included).' }}</p>
+          </div>
+        </details>
+
+        <details class="rc-faq-item">
+          <summary class="rc-faq-item__question">{{ 'sections.product.faq_2_q' | t | default: 'What&rsquo;s in the box?' }}</summary>
+          <div class="rc-faq-item__answer">
+            <p>{{ 'sections.product.faq_2_a' | t | default: 'Mini thumb camera, USB-C charging cable, keychain clip, and necklace chain. MicroSD card sold separately.' }}</p>
+          </div>
+        </details>
+
+        <details class="rc-faq-item">
+          <summary class="rc-faq-item__question">{{ 'sections.product.faq_3_q' | t | default: 'How do I transfer photos to my phone?' }}</summary>
+          <div class="rc-faq-item__answer">
+            <p>{{ 'sections.product.faq_3_a' | t | default: 'Remove the MicroSD card and use a card reader (available at any tech store or online). You can then import your photos directly to your phone or computer.' }}</p>
+          </div>
+        </details>
+
+        <details class="rc-faq-item">
+          <summary class="rc-faq-item__question">{{ 'sections.product.faq_4_q' | t | default: 'Is it waterproof?' }}</summary>
+          <div class="rc-faq-item__answer">
+            <p>{{ 'sections.product.faq_4_a' | t | default: 'Not waterproof. Splash-resistant in light rain, but keep it away from pools, showers, and heavy downpours.' }}</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Sticky ATC Bar -->
+<div class="rc-sticky-atc" id="rc-sticky-atc" aria-hidden="true">
+  <div class="rc-sticky-atc__inner">
+    <div class="rc-sticky-atc__info">
+      <span class="rc-sticky-atc__title">{{ rc_product.title }}</span>
+      <span class="rc-sticky-atc__price" id="rc-sticky-price">{{ selected_variant.price | money }}</span>
+    </div>
+    <button
+      type="button"
+      class="rc-sticky-atc__btn"
+      id="rc-sticky-atc-btn"
+      onclick="document.getElementById('rc-product-form').requestSubmit ? document.getElementById('rc-product-form').requestSubmit() : document.getElementById('rc-product-form').submit();"
+    >
+      {{ 'sections.product.add_to_cart_short' | t | default: 'Add to Cart' }}
+    </button>
+  </div>
+</div>
+
+<style>
+/* ── Product Layout ── */
+.rc-product {
+  background-color: var(--color-background-1);
+  min-height: 100vh;
+}
+
+.rc-product__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: var(--gutter-mobile);
+  padding-bottom: 120px; /* space for sticky ATC on mobile */
+}
+
+@media screen and (min-width: 1024px) {
+  .rc-product__layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 60px;
+    padding: var(--gutter);
+    padding-bottom: var(--gutter);
+  }
+}
+
+/* ── Media Column ── */
+.rc-product__media {
+  width: 100%;
+}
+
+@media screen and (min-width: 1024px) {
+  .rc-product__media {
+    flex: 0 0 55%;
+    max-width: 55%;
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.rc-product__main-image-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.rc-product__main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: opacity 200ms ease;
+}
+
+.rc-product__image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.rc-product__placeholder-svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.3;
+}
+
+/* ── Info Column ── */
+.rc-product__info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media screen and (min-width: 1024px) {
+  .rc-product__info {
+    flex: 0 0 45%;
+    max-width: 45%;
+  }
+}
+
+/* ── Title ── */
+.rc-product__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  color: var(--color-foreground);
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin: 0;
+}
+
+/* ── Subtitle ── */
+.rc-product__subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-foreground-muted);
+  margin: 0;
+  margin-top: -16px;
+}
+
+/* ── Price ── */
+.rc-product__price {
+  margin: 0;
+}
+
+.rc-product__price-value {
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 3vw, 36px);
+  color: var(--color-foreground);
+  display: block;
+}
+
+/* ── Swatches ── */
+.rc-product__swatches-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rc-product__color-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-foreground-muted);
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.rc-product__active-color-name {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+
+.rc-product__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rc-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  padding: 0;
+  appearance: none;
+}
+
+.rc-swatch:hover {
+  transform: scale(1.1);
+}
+
+.rc-swatch--active {
+  box-shadow: 0 0 0 2px var(--color-background-1), 0 0 0 4px currentColor;
+}
+
+/* ── ATC Button ── */
+.rc-product__atc-btn {
+  width: 100%;
+  padding: 18px 24px;
+  background-color: var(--color-accent-1);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+.rc-product__atc-btn:hover:not(:disabled) {
+  background-color: #B82020;
+}
+
+.rc-product__atc-btn:disabled,
+.rc-product__atc-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Feature Bullets ── */
+.rc-product__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+}
+
+.rc-product__features li {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-foreground);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.rc-product__features li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent-1);
+}
+
+/* ── Trust Signals ── */
+.rc-product__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rc-trust-item {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-foreground-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── FAQ Accordion ── */
+.rc-product__faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.rc-faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rc-faq-item__question {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-foreground);
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.rc-faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.rc-faq-item__question::after {
+  content: '+';
+  font-size: 20px;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.rc-faq-item[open] > .rc-faq-item__question::after {
+  content: '−';
+}
+
+.rc-faq-item__answer {
+  padding-bottom: 16px;
+}
+
+.rc-faq-item__answer p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-foreground-muted);
+  margin: 0;
+}
+
+/* ── Mobile Sticky ATC ── */
+.rc-sticky-atc {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px var(--gutter-mobile);
+  background-color: var(--color-background-1);
+  border-top: 1px solid var(--color-border);
+  z-index: 100;
+}
+
+.rc-sticky-atc.rc-sticky-visible {
+  display: flex;
+}
+
+.rc-sticky-atc__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.rc-sticky-atc__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rc-sticky-atc__title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--color-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-sticky-atc__price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-foreground-muted);
+}
+
+.rc-sticky-atc__btn {
+  background-color: var(--color-accent-1);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  padding: 12px 24px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 1024px) {
+  .rc-sticky-atc {
+    display: none !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Colorway hex map for swatch ring color ── */
+  var COLOR_MAP = {
+    'Black':        '#1A1A1A',
+    'Blue':         '#1B4FD8',
+    'Green':        '#4CAF50',
+    'White':        '#F5F0E8',
+    'Yellow':       '#F2C12E',
+    'Red':          '#D92B2B',
+    'Blue / Green': '#1A9BAF',
+    'Gray':         '#8A8A8A',
+    'Transparent':  '#D0EAF0'
+  };
+
+  function init() {
+    var swatches       = document.querySelectorAll('.rc-swatch');
+    var variantInput   = document.getElementById('rc-variant-id');
+    var mainImg        = document.getElementById('rc-main-product-img');
+    var activeColorEl  = document.getElementById('rc-active-color-name');
+    var priceDisplay   = document.getElementById('rc-price-display');
+    var stickyPrice    = document.getElementById('rc-sticky-price');
+    var atcBtn         = document.getElementById('rc-atc-btn');
+
+    if (!swatches.length) return;
+
+    /* Set swatch ring color from COLOR_MAP */
+    swatches.forEach(function (sw) {
+      var title = sw.dataset.colorTitle || '';
+      var hex   = COLOR_MAP[title];
+      if (hex) {
+        sw.style.setProperty('color', hex);
+      }
+    });
+
+    /* Swatch click */
+    swatches.forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        var variantId  = sw.dataset.variantId;
+        var colorTitle = sw.dataset.colorTitle;
+        var imageSrc   = sw.dataset.imageSrc;
+        var price      = sw.dataset.price;
+
+        /* Update hidden input */
+        if (variantInput) variantInput.value = variantId;
+
+        /* Update main image */
+        if (mainImg && imageSrc) {
+          mainImg.style.opacity = '0';
+          mainImg.src = imageSrc;
+          mainImg.onload = function () {
+            mainImg.style.opacity = '1';
+          };
+        }
+
+        /* Update active color name */
+        if (activeColorEl) activeColorEl.textContent = colorTitle;
+
+        /* Update price */
+        if (priceDisplay && price) priceDisplay.textContent = price;
+        if (stickyPrice  && price) stickyPrice.textContent  = price;
+
+        /* Update active swatch */
+        swatches.forEach(function (s) {
+          s.classList.remove('rc-swatch--active');
+          s.setAttribute('aria-pressed', 'false');
+        });
+        sw.classList.add('rc-swatch--active');
+        sw.setAttribute('aria-pressed', 'true');
+
+        /* Update URL without reload */
+        var url = new URL(window.location.href);
+        url.searchParams.set('variant', variantId);
+        window.history.replaceState({}, '', url.toString());
+      });
+    });
+
+    /* ── Sticky ATC: show when inline ATC scrolls out of view ── */
+    var inlineAtcBtn = document.getElementById('rc-atc-btn');
+    var stickyAtc    = document.getElementById('rc-sticky-atc');
+
+    if (inlineAtcBtn && stickyAtc && window.IntersectionObserver) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            stickyAtc.classList.remove('rc-sticky-visible');
+            stickyAtc.setAttribute('aria-hidden', 'true');
+          } else {
+            stickyAtc.classList.add('rc-sticky-visible');
+            stickyAtc.setAttribute('aria-hidden', 'false');
+          }
+        });
+      }, { threshold: 0 });
+
+      observer.observe(inlineAtcBtn);
+    }
+
+    /* One FAQ open at a time on desktop */
+    var faqItems = document.querySelectorAll('.rc-faq-item');
+    faqItems.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (item.open && window.innerWidth >= 1024) {
+          faqItems.forEach(function (other) {
+            if (other !== item && other.open) other.open = false;
+          });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "RC Product",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "RC Product"
+    }
+  ]
+}
+{% endschema %}

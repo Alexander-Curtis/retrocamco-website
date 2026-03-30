@@ -1,0 +1,367 @@
+{%- assign rc_product = all_products['best-selling-mini-thumb-camera-1080p-8mp-120-wide-angle-kodak-charmera-1984-blind-box-keychain-camera'] -%}
+
+<!-- Desktop auto-scroll panel -->
+<div class="rc-panel" id="rc-colorway-panel" aria-label="{{ 'sections.colorway_panel.label' | t | default: 'Colorway selector' }}" role="complementary">
+  <div class="rc-panel__track rc-scroll-track" id="rc-panel-track">
+    {%- for i in (1..2) -%}
+      {%- for variant in rc_product.variants -%}
+        <a
+          href="/products/{{ rc_product.handle }}?variant={{ variant.id }}"
+          class="rc-card"
+          data-color="{{ variant.title }}"
+          aria-label="{{ variant.title }} — $29"
+        >
+          <div class="rc-card__image">
+            {%- if variant.image -%}
+              <img
+                src="{{ variant.image | image_url: width: 600 }}"
+                alt="{{ variant.title | escape }} Retrocamco camera"
+                width="600"
+                height="600"
+                loading="lazy"
+              >
+            {%- elsif rc_product.featured_image -%}
+              <img
+                src="{{ rc_product.featured_image | image_url: width: 600 }}"
+                alt="{{ variant.title | escape }} Retrocamco camera"
+                width="600"
+                height="600"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="rc-card__image-placeholder" aria-hidden="true">
+                {{ 'product-1' | placeholder_svg_tag: 'rc-card__placeholder-svg' }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="rc-card__info">
+            <div class="rc-card__meta">
+              <span class="rc-card__name">{{ variant.title }}</span>
+              <span class="rc-card__price">$29</span>
+            </div>
+            <span class="rc-card__shop-btn" aria-hidden="true">{{ 'sections.colorway_panel.shop_button' | t | default: 'SHOP' }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+<!-- Mobile Swiper carousel -->
+<div class="rc-panel-mobile">
+  <div class="swiper rc-swiper-mobile">
+    <div class="swiper-wrapper">
+      {%- for variant in rc_product.variants -%}
+        <div class="swiper-slide">
+          <a
+            href="/products/{{ rc_product.handle }}?variant={{ variant.id }}"
+            class="rc-card rc-card--mobile"
+            data-color="{{ variant.title }}"
+            aria-label="{{ variant.title }} — $29"
+          >
+            <div class="rc-card__image">
+              {%- if variant.image -%}
+                <img
+                  src="{{ variant.image | image_url: width: 600 }}"
+                  alt="{{ variant.title | escape }} Retrocamco camera"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                >
+              {%- elsif rc_product.featured_image -%}
+                <img
+                  src="{{ rc_product.featured_image | image_url: width: 600 }}"
+                  alt="{{ variant.title | escape }} Retrocamco camera"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="rc-card__image-placeholder" aria-hidden="true">
+                  {{ 'product-1' | placeholder_svg_tag: 'rc-card__placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </div>
+            <div class="rc-card__info">
+              <div class="rc-card__meta">
+                <span class="rc-card__name">{{ variant.title }}</span>
+                <span class="rc-card__price">$29</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+/* ── Desktop Panel ── */
+.rc-panel {
+  display: none;
+}
+
+@media screen and (min-width: 1024px) {
+  .rc-panel {
+    display: block;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: 33.333333%;
+    overflow: hidden;
+    border-left: 1px solid var(--color-border);
+    background-color: var(--color-background-1);
+    z-index: 10;
+  }
+
+  .rc-panel__track {
+    will-change: transform;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ── Mobile Panel ── */
+.rc-panel-mobile {
+  display: block;
+  padding: 0 var(--gutter-mobile) var(--section-gap);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 1024px) {
+  .rc-panel-mobile {
+    display: none;
+  }
+}
+
+/* ── Card Base ── */
+.rc-card {
+  display: block;
+  width: 100%;
+  padding: 24px;
+  border-bottom: 1px solid var(--color-border);
+  text-decoration: none;
+  color: var(--color-foreground);
+  background-color: transparent;
+  transition: background-color 250ms ease, color 250ms ease;
+  cursor: pointer;
+}
+
+.rc-card--mobile {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Card Image ── */
+.rc-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--color-background-1);
+}
+
+.rc-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 300ms ease;
+}
+
+.rc-card__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.rc-card__placeholder-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+}
+
+/* ── Card Info Row ── */
+.rc-card__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.rc-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rc-card__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-card__price {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* ── SHOP button ── */
+.rc-card__shop-btn {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 8px 20px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* Desktop hover state applied via JS */
+@media screen and (min-width: 1024px) {
+  .rc-card:hover .rc-card__image img {
+    transform: scale(1.04);
+  }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Color map keyed by variant title ── */
+  const COLOR_MAP = {
+    'Black':       { hex: '#1A1A1A', fg: '#FFFFFF' },
+    'Blue':        { hex: '#1B4FD8', fg: '#FFFFFF' },
+    'Green':       { hex: '#4CAF50', fg: '#FFFFFF' },
+    'White':       { hex: '#F5F0E8', fg: '#0F1A2E' },
+    'Yellow':      { hex: '#F2C12E', fg: '#0F1A2E' },
+    'Red':         { hex: '#D92B2B', fg: '#FFFFFF' },
+    'Blue / Green':{ hex: '#1A9BAF', fg: '#FFFFFF' },
+    'Gray':        { hex: '#8A8A8A', fg: '#FFFFFF' },
+    'Transparent': { hex: '#D0EAF0', fg: '#0F1A2E' }
+  };
+
+  /* ── Respect prefers-reduced-motion ── */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Desktop auto-scroll ── */
+  function initDesktopPanel() {
+    const panel = document.getElementById('rc-colorway-panel');
+    const track = document.getElementById('rc-panel-track');
+    if (!panel || !track) return;
+
+    /* Only run on desktop */
+    if (window.innerWidth < 1024) return;
+
+    let position    = 0;
+    let paused      = false;
+    let rafId       = null;
+    const speed     = 0.5;
+
+    function getHalfHeight() {
+      return track.scrollHeight / 2;
+    }
+
+    function tick() {
+      if (!paused && !prefersReduced) {
+        position += speed;
+        const half = getHalfHeight();
+        if (half > 0 && position >= half) {
+          position = 0;
+        }
+        track.style.transform = 'translateY(-' + position + 'px)';
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    /* Attach hover events to each card */
+    const cards = track.querySelectorAll('.rc-card');
+    cards.forEach(function (card) {
+      const colorTitle = card.dataset.color || '';
+      const colorway   = COLOR_MAP[colorTitle];
+
+      card.addEventListener('mouseenter', function () {
+        paused = true;
+        if (colorway) {
+          card.style.backgroundColor = colorway.hex;
+          card.style.color           = colorway.fg;
+          const shopBtn = card.querySelector('.rc-card__shop-btn');
+          if (shopBtn) shopBtn.style.opacity = '1';
+        }
+      });
+
+      card.addEventListener('mouseleave', function () {
+        paused = false;
+        card.style.backgroundColor = '';
+        card.style.color           = '';
+        const shopBtn = card.querySelector('.rc-card__shop-btn');
+        if (shopBtn) shopBtn.style.opacity = '0';
+      });
+    });
+
+    /* Start animation */
+    if (prefersReduced) {
+      /* Static — no scroll */
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ── Mobile Swiper ── */
+  function initMobileSwiper() {
+    if (typeof Swiper === 'undefined') {
+      /* Swiper not yet loaded — retry shortly */
+      setTimeout(initMobileSwiper, 200);
+      return;
+    }
+    new Swiper('.rc-swiper-mobile', {
+      slidesPerView: 1.3,
+      spaceBetween:  16,
+      grabCursor:    true,
+      loop:          false
+    });
+  }
+
+  /* ── Init on DOM ready ── */
+  function init() {
+    initDesktopPanel();
+    if (window.innerWidth < 1024) {
+      initMobileSwiper();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "RC Colorway Panel",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "RC Colorway Panel"
+    }
+  ]
+}
+{% endschema %}

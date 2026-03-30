@@ -1,0 +1,87 @@
+/* ============================================
+   Retrocamco Base Styles
+   Global layout + typography extending Dawn
+   Load order: 2nd — after tokens
+   ============================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ── Global Reset Overrides ── */
+body {
+  background-color: var(--color-background-1);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}
+
+/* ── VUUM Overlap Layout Pattern ──
+   #main pulls up behind the hero and reserves
+   right 1/3 for the colorway panel on desktop.
+   --margin-main and --margin-main-right are set
+   by the hero section <style> tag on the homepage.
+   On all other pages they default to 0.
+   ─────────────────────────────────────────────── */
+#MainContent {
+  padding-top:   var(--margin-main, 0);
+  padding-right: var(--margin-main-right, 0);
+}
+
+/* Note: --margin-main-right is set to 33.333333% on desktop
+   only via the hero section's <style> tag on the homepage.
+   On other pages it defaults to 0 (no right offset). */
+
+/* ── Typography Base ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+p {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── RC Section Base Padding ── */
+.rc-section {
+  padding-top:    var(--section-gap);
+  padding-bottom: var(--section-gap);
+  padding-left:   var(--gutter-mobile);
+  padding-right:  var(--gutter-mobile);
+}
+
+@media screen and (min-width: 768px) {
+  .rc-section {
+    padding-left:  var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+/* ── Utility: visually-hidden ── */
+.rc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .rc-scroll-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

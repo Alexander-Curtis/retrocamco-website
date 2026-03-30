@@ -1,0 +1,162 @@
+<section class="rc-reviews rc-section" id="rc-reviews-{{ section.id }}">
+  <h2 class="rc-reviews__heading">{{ 'sections.reviews.heading' | t | default: 'what people are saying' }}</h2>
+
+  <div class="swiper rc-swiper-reviews">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <div class="rc-review-card">
+          <div class="rc-review-card__stars" aria-label="{{ 'sections.reviews.stars' | t | default: '5 out of 5 stars' }}">
+            <span aria-hidden="true">★★★★★</span>
+          </div>
+          <blockquote class="rc-review-card__quote">
+            <p>&#8220;literally got stopped three times at a concert asking where i got this&#8221;</p>
+            <footer class="rc-review-card__author">&#8212; <cite>maya</cite></footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="rc-review-card">
+          <div class="rc-review-card__stars" aria-label="{{ 'sections.reviews.stars' | t | default: '5 out of 5 stars' }}">
+            <span aria-hidden="true">★★★★★</span>
+          </div>
+          <blockquote class="rc-review-card__quote">
+            <p>&#8220;under $30 and it&#8217;s my favorite thing i own. the red one slaps.&#8221;</p>
+            <footer class="rc-review-card__author">&#8212; <cite>j.creates</cite></footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="rc-review-card">
+          <div class="rc-review-card__stars" aria-label="{{ 'sections.reviews.stars' | t | default: '5 out of 5 stars' }}">
+            <span aria-hidden="true">★★★★★</span>
+          </div>
+          <blockquote class="rc-review-card__quote">
+            <p>&#8220;bought the transparent one and it looks insane as a necklace. obsessed.&#8221;</p>
+            <footer class="rc-review-card__author">&#8212; <cite>soph</cite></footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rc-reviews {
+  background-color: var(--color-background-1);
+  position: relative;
+  z-index: 1;
+}
+
+.rc-reviews__heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  color: var(--color-foreground);
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+/* ── Review Card ── */
+.rc-review-card {
+  background-color: var(--color-background-1);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rc-review-card__stars {
+  color: var(--color-accent-1);
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.rc-review-card__quote {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.rc-review-card__quote p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-foreground);
+  margin: 0;
+}
+
+.rc-review-card__author {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--color-foreground-muted);
+  font-style: normal;
+}
+
+.rc-review-card__author cite {
+  font-style: normal;
+}
+
+/* ── Swiper Override ── */
+.rc-swiper-reviews {
+  overflow: visible;
+}
+
+.rc-swiper-reviews .swiper-slide {
+  height: auto;
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  function initReviewSwiper() {
+    if (typeof Swiper === 'undefined') {
+      setTimeout(initReviewSwiper, 200);
+      return;
+    }
+    new Swiper('.rc-swiper-reviews', {
+      slidesPerView: 1.2,
+      spaceBetween:  16,
+      grabCursor:    true,
+      breakpoints: {
+        577: {
+          slidesPerView: 2,
+          spaceBetween:  16
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween:  24
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReviewSwiper);
+  } else {
+    initReviewSwiper();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "RC Review Carousel",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "RC Review Carousel"
+    }
+  ]
+}
+{% endschema %}

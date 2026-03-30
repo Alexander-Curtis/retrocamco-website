@@ -1,0 +1,375 @@
+<section class="rc-text-popups rc-section" id="rc-text-popups-{{ section.id }}">
+  <div class="rc-text-popups__inner">
+    <p class="rc-text-popups__body">
+      tiny camera
+      <span class="rc-popup-wrap" id="rc-popup-wrap-1">
+        <button
+          class="rc-popup-trigger"
+          type="button"
+          aria-label="{{ 'sections.text_popups.popup_1_title' | t | default: 'Record Anytime, Anywhere' }}"
+          aria-expanded="false"
+          aria-controls="rc-popup-card-1"
+        >◉</button>
+        <span class="rc-popup-card" id="rc-popup-card-1" role="tooltip" aria-hidden="true">
+          <span class="rc-popup-card__heading">{{ 'sections.text_popups.popup_1_title' | t | default: 'Record Anytime, Anywhere' }}</span>
+          <span class="rc-popup-card__body">{{ 'sections.text_popups.popup_1_body' | t | default: '1080P photo and video in a camera the size of your thumb. Rechargeable, reusable, and always ready.' }}</span>
+        </span>
+      </span><!-- popup 1 -->, always on you. shoots warm, shoots grainy, shoots like it&#8217;s 2004
+      <span class="rc-popup-wrap" id="rc-popup-wrap-2">
+        <button
+          class="rc-popup-trigger"
+          type="button"
+          aria-label="{{ 'sections.text_popups.popup_2_title' | t | default: 'The Y2K Look, Captured' }}"
+          aria-expanded="false"
+          aria-controls="rc-popup-card-2"
+        >◉</button>
+        <span class="rc-popup-card" id="rc-popup-card-2" role="tooltip" aria-hidden="true">
+          <span class="rc-popup-card__heading">{{ 'sections.text_popups.popup_2_title' | t | default: 'The Y2K Look, Captured' }}</span>
+          <span class="rc-popup-card__body">{{ 'sections.text_popups.popup_2_body' | t | default: 'Warm, grainy, imperfect. The way photos looked before everyone had a studio in their pocket.' }}</span>
+        </span>
+      </span><!-- popup 2 -->. clip it to your keys or wear it around your neck. made for people who collect moments, not megapixels.
+    </p>
+
+    <div class="rc-text-popups__cta">
+      <a href="/collections/all" class="rc-btn rc-btn--primary">
+        {{ 'sections.text_popups.cta' | t | default: 'Shop Now' }}
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile bottom sheets -->
+  <div class="rc-bottom-sheet" id="rc-sheet-1" aria-modal="true" role="dialog" aria-label="{{ 'sections.text_popups.popup_1_title' | t | default: 'Record Anytime, Anywhere' }}" aria-hidden="true">
+    <div class="rc-bottom-sheet__backdrop"></div>
+    <div class="rc-bottom-sheet__panel">
+      <button class="rc-bottom-sheet__close" type="button" aria-label="{{ 'accessibility.close' | t | default: 'Close' }}">&#10005;</button>
+      <p class="rc-bottom-sheet__heading">{{ 'sections.text_popups.popup_1_title' | t | default: 'Record Anytime, Anywhere' }}</p>
+      <p class="rc-bottom-sheet__body">{{ 'sections.text_popups.popup_1_body' | t | default: '1080P photo and video in a camera the size of your thumb. Rechargeable, reusable, and always ready.' }}</p>
+    </div>
+  </div>
+
+  <div class="rc-bottom-sheet" id="rc-sheet-2" aria-modal="true" role="dialog" aria-label="{{ 'sections.text_popups.popup_2_title' | t | default: 'The Y2K Look, Captured' }}" aria-hidden="true">
+    <div class="rc-bottom-sheet__backdrop"></div>
+    <div class="rc-bottom-sheet__panel">
+      <button class="rc-bottom-sheet__close" type="button" aria-label="{{ 'accessibility.close' | t | default: 'Close' }}">&#10005;</button>
+      <p class="rc-bottom-sheet__heading">{{ 'sections.text_popups.popup_2_title' | t | default: 'The Y2K Look, Captured' }}</p>
+      <p class="rc-bottom-sheet__body">{{ 'sections.text_popups.popup_2_body' | t | default: 'Warm, grainy, imperfect. The way photos looked before everyone had a studio in their pocket.' }}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ── Section ── */
+.rc-text-popups {
+  background-color: var(--color-background-1);
+  position: relative;
+  z-index: 1;
+}
+
+.rc-text-popups__inner {
+  max-width: 820px;
+}
+
+/* ── Body Text ── */
+.rc-text-popups__body {
+  font-family: var(--font-body);
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.6;
+  color: var(--color-foreground);
+  margin: 0;
+}
+
+/* ── Popup Wrap & Trigger ── */
+.rc-popup-wrap {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.rc-popup-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-foreground);
+  background: transparent;
+  color: var(--color-foreground);
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  margin: 0 2px;
+  transition: background-color 200ms ease, color 200ms ease;
+  vertical-align: middle;
+  position: relative;
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.rc-popup-trigger:hover,
+.rc-popup-trigger[aria-expanded="true"] {
+  background-color: var(--color-foreground);
+  color: var(--color-background-1);
+}
+
+/* ── Floating Desktop Popup Card ── */
+.rc-popup-card {
+  display: none;
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  background-color: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 100;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rc-popup-card__heading {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  margin-bottom: 8px;
+}
+
+.rc-popup-card__body {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-foreground-muted);
+}
+
+@media screen and (min-width: 768px) {
+  .rc-popup-card {
+    display: flex;
+  }
+
+  .rc-popup-wrap:hover .rc-popup-card,
+  .rc-popup-wrap.rc-popup-open .rc-popup-card {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ── CTA ── */
+.rc-text-popups__cta {
+  margin-top: 40px;
+}
+
+.rc-btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 40px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+  text-decoration: none;
+}
+
+.rc-btn--primary {
+  background-color: var(--color-accent-1);
+  color: #FFFFFF;
+  border: 2px solid var(--color-accent-1);
+}
+
+.rc-btn--primary:hover {
+  background-color: transparent;
+  color: var(--color-accent-1);
+}
+
+.rc-btn--outline {
+  background-color: transparent;
+  color: var(--color-foreground);
+  border: 2px solid var(--color-foreground);
+}
+
+.rc-btn--outline:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background-1);
+}
+
+/* ── Mobile Bottom Sheet ── */
+.rc-bottom-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: flex-end;
+}
+
+.rc-bottom-sheet.rc-sheet-open {
+  display: flex;
+}
+
+.rc-bottom-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.rc-bottom-sheet__panel {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-background-1);
+  border-radius: 16px 16px 0 0;
+  padding: 28px var(--gutter-mobile) 40px;
+  transform: translateY(100%);
+  transition: transform 300ms ease;
+}
+
+.rc-bottom-sheet.rc-sheet-open .rc-bottom-sheet__panel {
+  transform: translateY(0);
+}
+
+.rc-bottom-sheet__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--color-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rc-bottom-sheet__heading {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  margin-bottom: 12px;
+}
+
+.rc-bottom-sheet__body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-foreground-muted);
+}
+
+@media screen and (min-width: 768px) {
+  .rc-bottom-sheet {
+    display: none !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  var isMobile = window.innerWidth < 768;
+
+  /* ── Desktop: hover popups ── */
+  if (!isMobile) {
+    /* Desktop popups are CSS-only via :hover */
+    /* Add aria-expanded on focus for accessibility */
+    var triggers = document.querySelectorAll('.rc-popup-trigger');
+    triggers.forEach(function (btn) {
+      btn.addEventListener('mouseenter', function () {
+        btn.setAttribute('aria-expanded', 'true');
+        var card = document.getElementById(btn.getAttribute('aria-controls'));
+        if (card) card.setAttribute('aria-hidden', 'false');
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.setAttribute('aria-expanded', 'false');
+        var card = document.getElementById(btn.getAttribute('aria-controls'));
+        if (card) card.setAttribute('aria-hidden', 'true');
+      });
+    });
+    return;
+  }
+
+  /* ── Mobile: tap to open bottom sheet ── */
+  function openSheet(sheetId) {
+    var sheet = document.getElementById(sheetId);
+    if (!sheet) return;
+    sheet.classList.add('rc-sheet-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = sheet.querySelector('.rc-bottom-sheet__close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSheet(sheet) {
+    if (!sheet) return;
+    sheet.classList.remove('rc-sheet-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  /* Wire trigger buttons */
+  var trigger1 = document.querySelector('[aria-controls="rc-popup-card-1"]');
+  var trigger2 = document.querySelector('[aria-controls="rc-popup-card-2"]');
+
+  if (trigger1) {
+    trigger1.addEventListener('click', function (e) {
+      e.preventDefault();
+      openSheet('rc-sheet-1');
+    });
+  }
+
+  if (trigger2) {
+    trigger2.addEventListener('click', function (e) {
+      e.preventDefault();
+      openSheet('rc-sheet-2');
+    });
+  }
+
+  /* Close buttons and backdrop clicks */
+  document.querySelectorAll('.rc-bottom-sheet').forEach(function (sheet) {
+    var closeBtn  = sheet.querySelector('.rc-bottom-sheet__close');
+    var backdrop  = sheet.querySelector('.rc-bottom-sheet__backdrop');
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { closeSheet(sheet); });
+    }
+    if (backdrop) {
+      backdrop.addEventListener('click', function () { closeSheet(sheet); });
+    }
+  });
+
+  /* Close on Escape */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.rc-bottom-sheet.rc-sheet-open').forEach(closeSheet);
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "RC Text Popups",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "RC Text Popups"
+    }
+  ]
+}
+{% endschema %}

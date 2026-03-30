@@ -274,7 +274,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -374,6 +373,57 @@
       "min_error": "This item has a minimum of {{ min }}",
       "max_error": "This item has a maximum of {{ max }}",
       "step_error": "You can only add this item in increments of {{ step }}"
+    },
+    "colorway_panel": {
+      "label": "Colorway selector",
+      "shop_button": "SHOP"
+    },
+    "text_popups": {
+      "popup_1_title": "Record Anytime, Anywhere",
+      "popup_1_body": "1080P photo and video in a camera the size of your thumb. Rechargeable, reusable, and always ready.",
+      "popup_2_title": "The Y2K Look, Captured",
+      "popup_2_body": "Warm, grainy, imperfect. The way photos looked before everyone had a studio in their pocket.",
+      "cta": "Shop Now"
+    },
+    "reviews": {
+      "heading": "what people are saying",
+      "stars": "5 out of 5 stars"
+    },
+    "value_props": {
+      "heading": "tiny camera. huge personality.",
+      "chip_1": "Always With You",
+      "chip_2": "Pick Your Colorway",
+      "chip_3": "Under $30",
+      "feature_1": "1080P Photo & Video",
+      "feature_2": "Keychain + Necklace",
+      "feature_3": "9 Colorways"
+    },
+    "brand_story": {
+      "headline": "Retrocamco is more than a camera. it's a daily carry, a creative act, a way of saying — this moment mattered enough to capture.",
+      "subtext": "built for people who love the look of early 2000s photos but live in the present.",
+      "cta": "About Us"
+    },
+    "product": {
+      "subtitle": "Retrocamco Mini Thumb Camera",
+      "color_label": "Color:",
+      "add_to_cart": "Add to Cart — $29",
+      "add_to_cart_short": "Add to Cart",
+      "trust_secure": "Secure Checkout",
+      "trust_shipping": "Ships in 2–3 days",
+      "trust_returns": "30-day returns",
+      "feature_1": "1080P photo & video",
+      "feature_2": "Keychain + necklace chain included",
+      "feature_3": "MicroSD card compatible",
+      "feature_4": "Rechargeable via USB-C",
+      "feature_5": "Tiny enough to forget you're wearing it",
+      "faq_1_q": "Does it actually take real photos and video?",
+      "faq_1_a": "Yes. The Retrocamco mini camera shoots 1080P photo and video. It is not a toy — it is a fully functional digital camera in a tiny form factor. Files save to a MicroSD card (not included).",
+      "faq_2_q": "What's in the box?",
+      "faq_2_a": "Mini thumb camera, USB-C charging cable, keychain clip, and necklace chain. MicroSD card sold separately.",
+      "faq_3_q": "How do I transfer photos to my phone?",
+      "faq_3_a": "Remove the MicroSD card and use a card reader (available at any tech store or online). You can then import your photos directly to your phone or computer.",
+      "faq_4_q": "Is it waterproof?",
+      "faq_4_a": "Not waterproof. Splash-resistant in light rain, but keep it away from pools, showers, and heavy downpours."
     }
   },
   "localization": {

@@ -1,0 +1,89 @@
+<section class="rc-brand-story rc-section" id="rc-brand-story-{{ section.id }}">
+  <div class="rc-brand-story__inner">
+    <h3 class="rc-brand-story__headline">{{ 'sections.brand_story.headline' | t | default: 'Retrocamco is more than a camera. it&rsquo;s a daily carry, a creative act, a way of saying &mdash; this moment mattered enough to capture.' }}</h3>
+    <p class="rc-brand-story__subtext">{{ 'sections.brand_story.subtext' | t | default: 'built for people who love the look of early 2000s photos but live in the present.' }}</p>
+    <div class="rc-brand-story__cta">
+      <a href="/pages/about" class="rc-btn rc-btn--outline">
+        {{ 'sections.brand_story.cta' | t | default: 'About Us' }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.rc-brand-story {
+  background-color: var(--color-background-1);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.rc-brand-story__inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.rc-brand-story__headline {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--color-foreground);
+  line-height: 1.2;
+}
+
+.rc-brand-story__subtext {
+  font-family: var(--font-body);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+  color: var(--color-foreground-muted);
+  margin: 0;
+}
+
+.rc-brand-story__cta {
+  margin-top: 8px;
+}
+
+/* rc-btn styles defined in retrocamco-text-popups.liquid */
+/* Fallback in case section renders standalone */
+.rc-btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 40px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+  text-decoration: none;
+}
+
+.rc-btn--outline {
+  background-color: transparent;
+  color: var(--color-foreground);
+  border: 2px solid var(--color-foreground);
+}
+
+.rc-btn--outline:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background-1);
+}
+</style>
+
+{% schema %}
+{
+  "name": "RC Brand Story",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "RC Brand Story"
+    }
+  ]
+}
+{% endschema %}
